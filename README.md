@@ -25,6 +25,40 @@ the world's most powerful environment. Spellsheet fuses them:
   run **headless** — the dashboard you edit interactively doubles as a cron
   job, CI step, or data pipeline.
 
+<details>
+<summary><b>🙋 Not a programmer? Click here for the plain-English version.</b></summary>
+<br>
+
+You know Excel: a grid of boxes. A box can hold a number, or a formula like
+`=A1+B1` — and when you change one box, every box connected to it updates
+by itself. That automatic updating is the magic that made spreadsheets the
+most-used "programming" tool on Earth.
+
+**Spellsheet keeps that magic, but adds one new trick: a box can also hold a
+question for your computer.** Things like *"what time is it?"*, *"how much
+disk space is left?"*, *"did my files change today?"* The computer answers,
+the answer appears in the box — and just like Excel, every box that uses
+that answer updates on its own. Some boxes re-ask their question every few
+seconds, so a sheet becomes a **live dashboard** that keeps itself current.
+
+A few more things in normal words:
+
+- **A sheet is just a small text file.** You can email it, back it up, or
+  put it on GitHub like any document.
+- **Nothing runs without your OK.** When you open a sheet, Spellsheet shows
+  you the exact list of questions it wants to ask your computer and waits
+  for you to click *Run sheet*. Until then, it's read-only.
+- **It lives in the terminal** — that black window programmers use — but
+  you drive it with arrow keys, Enter, and your mouse. If you can use
+  Excel, you can poke around a Spellsheet.
+
+Why people are excited by the idea: programmers normally glue commands
+together by writing scripts — code files that take real programming skill.
+Spellsheet turns that into *filling in a grid*, the same way spreadsheets
+once turned accounting software into something anyone could use.
+
+</details>
+
 ## Quickstart
 
 ```bash
