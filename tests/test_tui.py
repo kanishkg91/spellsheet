@@ -60,6 +60,27 @@ def test_tui_untrusted_shell_never_runs():
     asyncio.run(go())
 
 
+def test_tui_trusting_a_sheet_with_refresh_timers():
+    # regression: clicking "Run sheet" on a sheet with `every` cells used to
+    # crash the app (our timer list clobbered MessagePump._timers)
+    async def go():
+        sheet = Sheet(title="live")
+        sheet.set_source("A1", '! python -c "print(41 + 1)"')
+        sheet.cells["A1"].every = 60.0  # long interval; only the initial run matters
+        sheet.set_source("B1", "= A1 + 0")
+        app = SpellsheetApp(sheet)
+        async with app.run_test(size=(120, 36)) as pilot:
+            await pilot.pause()
+            await pilot.click("#trust-run")
+            await pilot.pause()
+            assert app.trusted is True
+            assert len(app._cell_timers) == 1
+            assert await wait_for(pilot, lambda: sheet.cells["B1"].value == "42")
+            assert app._exception is None  # the app is still alive
+
+    asyncio.run(go())
+
+
 def test_tui_browse_mode_does_not_autorun():
     async def go():
         sheet = Sheet(title="quiet")

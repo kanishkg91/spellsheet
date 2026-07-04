@@ -192,7 +192,8 @@ class SpellsheetApp(App):
         self.trusted = False
         self.dirty = False
         self._editing: str | None = None
-        self._timers: list = []
+        # NOTE: must not be named `_timers` — MessagePump owns that attribute
+        self._cell_timers: list = []
         self._queue: asyncio.Queue[set[str] | None] = asyncio.Queue()
 
     # ------------------------------------------------------------- layout
@@ -262,15 +263,18 @@ class SpellsheetApp(App):
                 extra = self._queue.get_nowait()
                 addrs = None if (addrs is None or extra is None) else addrs | extra
             cwd = self.sheet.path.parent if self.sheet.path else None
-            await engine.recalc(
-                self.sheet,
-                addrs,
-                timeout=self.timeout,
-                cwd=cwd,
-                allow_shell=self.trusted,
-                on_cell_start=self._cell_changed,
-                on_cell_done=self._cell_changed,
-            )
+            try:
+                await engine.recalc(
+                    self.sheet,
+                    addrs,
+                    timeout=self.timeout,
+                    cwd=cwd,
+                    allow_shell=self.trusted,
+                    on_cell_start=self._cell_changed,
+                    on_cell_done=self._cell_changed,
+                )
+            except Exception as exc:
+                self.notify(f"Recalc failed: {exc}", severity="error", timeout=10)
             self._update_status()
 
     def _cell_changed(self, cell) -> None:
@@ -284,14 +288,14 @@ class SpellsheetApp(App):
         self._update_status()
 
     def _rebuild_timers(self) -> None:
-        for timer in self._timers:
+        for timer in self._cell_timers:
             timer.stop()
-        self._timers.clear()
+        self._cell_timers.clear()
         if not self.trusted:
             return
         for cell in self.sheet.cells.values():
             if cell.every and cell.kind is CellKind.SHELL:
-                self._timers.append(
+                self._cell_timers.append(
                     self.set_interval(cell.every, partial(self.queue_recalc, {cell.addr}))
                 )
 
