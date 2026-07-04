@@ -1,0 +1,53 @@
+# A tiny live system monitor. Works anywhere Python does — Spellsheet
+# guarantees `python` resolves to the interpreter running it.
+# Open with:  spellsheet examples/system-monitor.sheet.toml
+
+[meta]
+title = "System monitor"
+
+[cells.A1]
+source = "clock"
+
+[cells.B1]
+source = "! python -c \"import datetime; print(datetime.datetime.now().time().isoformat('seconds'))\""
+every = "1s"
+
+[cells.A2]
+source = "disk free (GB)"
+
+[cells.B2]
+source = "! python -c \"import shutil; print(round(shutil.disk_usage('.').free / 2**30, 1))\""
+every = "10s"
+
+[cells.A3]
+source = "disk total (GB)"
+
+[cells.B3]
+source = "! python -c \"import shutil; print(round(shutil.disk_usage('.').total / 2**30, 1))\""
+
+[cells.A4]
+source = "free %"
+
+[cells.B4]
+source = "= ROUND(B2 / B3 * 100, 1)"
+
+[cells.C4]
+source = "= IF(B4 < 10, 'LOW DISK', 'ok')"
+
+[cells.A5]
+source = "cpu cores"
+
+[cells.B5]
+source = "! python -c \"import os; print(os.cpu_count())\""
+
+[cells.A6]
+source = "host"
+
+[cells.B6]
+source = "! python -c \"import platform; print(platform.node())\""
+
+[cells.A7]
+source = "os"
+
+[cells.B7]
+source = "! python -c \"import platform; print(platform.system(), platform.release())\""

@@ -1,0 +1,50 @@
+# A live dashboard for the repository the sheet lives in.
+# Open with:  spellsheet examples/git-dashboard.sheet.toml
+
+[meta]
+title = "Git dashboard"
+
+[cells.A1]
+source = "repo"
+
+[cells.B1]
+source = "! git rev-parse --show-toplevel"
+
+[cells.A2]
+source = "branch"
+
+[cells.B2]
+source = "! git rev-parse --abbrev-ref HEAD"
+
+[cells.A3]
+source = "last commit"
+
+[cells.B3]
+source = "! git log -1 --format=%s"
+
+[cells.A4]
+source = "author"
+
+[cells.B4]
+source = "! git log -1 --format=%an"
+
+[cells.A5]
+source = "dirty files"
+
+# B5 holds raw `git status` output; C5 and D5 are *formulas over shell output*
+[cells.B5]
+source = "! git status --porcelain"
+every = "10s"
+
+[cells.C5]
+source = "= LINES(B5)"
+
+[cells.D5]
+source = "= IF(C5 > 0, 'DIRTY', 'clean')"
+
+[cells.A6]
+source = "commits today"
+
+[cells.B6]
+source = "! git rev-list --count --since=midnight HEAD"
+every = "60s"

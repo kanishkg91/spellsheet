@@ -1,0 +1,57 @@
+# Dataflow: a literal feeds a shell command, whose output feeds another
+# shell command, whose output feeds formulas. Change B1 and watch the
+# whole chain re-run in dependency order.
+#
+# Run it headless:  spellsheet run examples/pipeline.sheet.toml --trust --json
+
+[meta]
+title = "Pipeline"
+
+[cells.A1]
+source = "n"
+
+[cells.B1]
+source = "12"
+
+[cells.A2]
+source = "squares"
+
+[cells.B2]
+source = "! python -c \"print(','.join(str(i*i) for i in range(1, {B1} + 1)))\""
+
+[cells.A3]
+source = "sum"
+
+[cells.B3]
+source = "! python -c \"print(sum(int(x) for x in '{B2}'.split(',')))\""
+
+[cells.A4]
+source = "mean"
+
+[cells.B4]
+source = "= ROUND(B3 / B1, 2)"
+
+[cells.A5]
+source = "verdict"
+
+[cells.B5]
+source = "= IF(B4 > 50, 'chunky', 'modest')"
+
+# classic spreadsheet ranges still work
+[cells.D1]
+source = "samples"
+
+[cells.D2]
+source = "3"
+
+[cells.D3]
+source = "8"
+
+[cells.D4]
+source = "21"
+
+[cells.D5]
+source = "= SUM(D2:D4)"
+
+[cells.D6]
+source = "= AVG(D2:D4)"
