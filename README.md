@@ -2,6 +2,7 @@
 
 **A reactive terminal spreadsheet where every cell is a live shell command.**
 
+[![CI](https://github.com/kanishkg91/spellsheet/actions/workflows/ci.yml/badge.svg)](https://github.com/kanishkg91/spellsheet/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Built with Textual](https://img.shields.io/badge/TUI-Textual-purple)
